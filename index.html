@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Cylindrical Panorama - 2x Zoom</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #panorama {
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+</head>
+<body>
+    <div id="panorama"></div>
+    
+    <script>
+        // Your cylindrical panorama dimensions
+        const imageWidth = 16384;
+        const imageHeight = 1735;
+        
+        // Calculate the true vertical field of view
+        const trueVAOV = (imageHeight / imageWidth) * 360;  // 38.12°
+        
+        // For 2x zoom: half the horizontal field of view of the default
+        // Default HFOV is typically 90-100° for full view
+        // 2x zoom = half of that
+        const zoom2xHFOV = 45;  // 45° horizontal field of view (2x zoom)
+        
+        console.log(`True VAOV: ${trueVAOV.toFixed(2)}°`);
+        console.log(`2x Zoom HFOV: ${zoom2xHFOV}°`);
+        console.log(`Zoom level: 2x (standard view would be 90°)`);
+        
+        pannellum.viewer('panorama', {
+            "type": "equirectangular",
+            "panorama": "pannellum16384.jpg",
+            "autoLoad": true,
+            "autoRotate": false,
+            "compass": true,
+            "showZoomCtrl": true,
+            "showFullscreenCtrl": true,
+            "mouseZoom": true,
+            "draggable": true,
+            
+            // 2x ZOOM SETTING: Lower HFOV = More Zoomed In
+            "hfov": zoom2xHFOV,      // 45° = 2x zoom (half of standard 90°)
+            "vaov": trueVAOV,        // Maximum vertical FOV (full panorama height)
+            "haov": 360,             // Maximum horizontal FOV (full 360°)
+            "vOffset": 0,            // Center vertically
+            
+            // Limit vertical movement to only the panorama content
+            "minPitch": -trueVAOV/2,
+            "maxPitch": trueVAOV/2,
+            
+            // Starting position
+            "yaw": 0,
+            "pitch": 0
+        });
+    </script>
+</body>
+</html>
